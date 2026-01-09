@@ -1,0 +1,13 @@
+# Backend .gitignore
+
+# Python Virtual Environment (NEVER upload this)
+venv/
+env/
+
+# Python compiled files (Junk)
+__pycache__/
+*.pyc
+
+# Environment Variables (Secrets)
+.env
+.DS_Store
