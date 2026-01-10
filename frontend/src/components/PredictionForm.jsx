@@ -128,6 +128,9 @@ const PredictionForm = ({ session }) => {
     fontWeight: 'bold'
   };
 
+  // Helper to check high risk
+  const isHighRisk = predictionResult?.risk?.toLowerCase().includes('high');
+
   return (
     <div style={{ padding: '2rem', maxWidth: '800px', margin: '0 auto' }}>
       <div style={{
@@ -235,16 +238,47 @@ const PredictionForm = ({ session }) => {
             <div style={{
               fontSize: '4rem',
               marginBottom: '1rem',
-              color: predictionResult.risk?.toLowerCase().includes('high') ? '#FF6B6B' : '#14B8A6'
+              color: isHighRisk ? '#FF6B6B' : '#14B8A6'
             }}>
               {predictionResult.score ? `${(predictionResult.score * 100).toFixed(1)}%` : ''}
             </div>
+            
             <h3 style={{ color: '#A78BFA', marginBottom: '1rem', fontSize: '2rem' }}>
               {predictionResult.risk}
             </h3>
+            
             <p style={{ color: '#1C1C1C', marginBottom: '2rem' }}>
               We have saved this result to your history.
             </p>
+
+            {/* --- NEW: HIGH RISK WARNING & PRECAUTIONS --- */}
+            {isHighRisk && (
+              <div style={{
+                  marginBottom: '2rem',
+                  padding: '1.5rem',
+                  backgroundColor: '#FFF5F5',
+                  border: '1px solid #FEB2B2',
+                  borderRadius: '12px',
+                  textAlign: 'left'
+              }}>
+                  <h4 style={{ color: '#C53030', margin: '0 0 1rem 0', fontSize: '1.2rem', display: 'flex', alignItems: 'center' }}>
+                    ⚠️ Immediate Medical Concern
+                  </h4>
+                  <p style={{ color: '#2D3748', fontSize: '1rem', marginBottom: '1rem' }}>
+                    Your reported symptoms and biological markers indicate a <strong>High Risk</strong> of PCOS. We strongly recommend visiting a doctor (Gynecologist or Endocrinologist) as early as possible for a formal diagnosis.
+                  </p>
+                  
+                  <div style={{ backgroundColor: '#fff', padding: '1rem', borderRadius: '8px', border: '1px solid #FED7D7' }}>
+                    <strong style={{ color: '#C53030', display: 'block', marginBottom: '0.5rem' }}>Suggested Precautions:</strong>
+                    <ul style={{ margin: 0, paddingLeft: '1.5rem', color: '#4A5568' }}>
+                        <li style={{ marginBottom: '0.5rem' }}>Schedule an ultrasound and blood test.</li>
+                        <li style={{ marginBottom: '0.5rem' }}>Avoid processed sugars and maintain a balanced diet.</li>
+                        <li style={{ marginBottom: '0.5rem' }}>Do not self-medicate without a prescription.</li>
+                    </ul>
+                  </div>
+              </div>
+            )}
+
             <button
               onClick={() => {
                 setPredictionResult(null);
